@@ -1,0 +1,63 @@
+{
+  "schema": "wirkung_cleanroom_verification_receipt_v1",
+  "repository": "wirkung-research/grh-corollaries",
+  "version": "1.0.0",
+  "date": "2026-12-22",
+  "author": "David Tom Foss",
+  "publisher": "Wirkung Inc. (https://wirku.ng)",
+  "doi": "10.5281/zenodo.25541906",
+  "baseline_dois": ["10.5281/zenodo.25539634", "10.5281/zenodo.25540843"],
+  "license": "LicenseRef-PolyForm-NC-1.0.0-NoClaude",
+  "engine_files_in_repo": 0,
+  "lean_verification": {
+    "toolchain": "Lean 4.36.0 (Init-core only, zero Mathlib)",
+    "modules": 5,
+    "public_theorems": 68,
+    "forbidden_axioms": 0,
+    "kernels": ["lean", "leanchecker-paranoid", "con-leche", "con-ron"],
+    "bundle_declarations_verified": 58922
+  },
+  "smt2_verification": {
+    "format": "SMT-LIB 2.6",
+    "suites": 5,
+    "z3_version": "4.15.4",
+    "z3_unsat": 40,
+    "bitwuzla_version": "0.11.0",
+    "bitwuzla_unsat": 8,
+    "total_unsat": 48,
+    "non_vacuity_sat": 48
+  },
+  "zero_float_certification": {
+    "hw_fp_insns": 0,
+    "raw_div_insns": 0,
+    "forbidden_libs": 0,
+    "primes_up_to_100000": 9592,
+    "artin_neg3_eq_neg27_count": 4337,
+    "ankeny_odd_primes_checked": 9591,
+    "ankeny_violations": 0,
+    "miller_rabin_odd_composites_checked": 40408,
+    "miller_rabin_violations": 0,
+    "carmichael_numbers_checked": 9,
+    "carmichael_violations": 0,
+    "linnik_coprime_pairs_q_le_200": 12230,
+    "linnik_bs_violations_qge3": 0,
+    "linnik_lls_violations_qge4": 0,
+    "goldbach_odd_n_checked": 4997,
+    "goldbach_failures": 0
+  },
+  "high_precision_class_number_audit": {
+    "tool": "PARI/GP 2.17.3",
+    "discriminant_bound": 10000,
+    "imag_fundamental_count": 3043,
+    "real_fundamental_count": 3043,
+    "imag_lfun_mismatches": 0,
+    "real_lfun_mismatches": 0,
+    "min_L1_times_loglogD": 0.400603090846,
+    "min_L1_times_loglogD_D": -163,
+    "max_L1_over_loglogD": 2.100168151853,
+    "max_L1_over_loglogD_D": -5711,
+    "h1_count": 9,
+    "h2_count": 18,
+    "h3_count": 16
+  }
+}

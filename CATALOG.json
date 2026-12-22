@@ -1,0 +1,115 @@
+{
+  "repository": "wirkung-research/grh-corollaries",
+  "version": "1.0.0",
+  "license": "LicenseRef-PolyForm-NC-1.0.0-NoClaude",
+  "engine_files": 0,
+  "file_count": 21,
+  "merkle_root": "3fa0304a30c8ce3556cde20317c4c3c76b3f1e70467c29c6f7b7d44ad8c020f4",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 123,
+      "sha256": "09056dfe1677f9c0f3cf89c9bc8e8d7d44dae0b82e1e5cd8eea20c52e0f37475"
+    },
+    {
+      "path": ".zenodo.json",
+      "bytes": 3634,
+      "sha256": "5d35014b7de0c16065a772c6b19d3dc092e64ca2a72514aaec85d074baa09017"
+    },
+    {
+      "path": "CITATION.cff",
+      "bytes": 1020,
+      "sha256": "a2eba709cee46002a2fbfa2bf0acb734dc21dbba720140819169d3fb719b0871"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 8751,
+      "sha256": "f6c23e91654e3cbb434bf7ca718a3e7a180684fe326521d65259841d19d4ac6d"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7103,
+      "sha256": "a892d2fc1076382b7b5fc2d246880d1fe758d5dc37c1093c72aa91db91971660"
+    },
+    {
+      "path": "certs/verification_receipt.json",
+      "bytes": 1983,
+      "sha256": "a0877532b653cc1c39421fa088f675d2404432024fc86374b25325c019e383ce"
+    },
+    {
+      "path": "paper/WIRKUNG_GRH_COROLLARIES_2026.md",
+      "bytes": 25635,
+      "sha256": "ed48a330cf1b43537928766f1ae925b96247283b22256017e87240d2e3082cd4"
+    },
+    {
+      "path": "paper/Wirkung_GRH_Corollaries_2026.pdf",
+      "bytes": 483587,
+      "sha256": "0ad8d6a55d1e353f815db8e040d4f9d4fe8973a9564e02f01012da77ab0af484"
+    },
+    {
+      "path": "paper/Wirkung_GRH_Corollaries_2026.tex",
+      "bytes": 23518,
+      "sha256": "4a7580568531301b96b4056198ca2d43c1986ab40dd342fe1f9b6afba974d5af"
+    },
+    {
+      "path": "proofs/GrhCorolArtinPrimitiveRootCore.lean",
+      "bytes": 21771,
+      "sha256": "3265d7f95b96eda4965d830b0da335125bc4ce5dd8007968f9398874836bb3ae"
+    },
+    {
+      "path": "proofs/GrhCorolClassNumberGoldbachCore.lean",
+      "bytes": 17037,
+      "sha256": "f9aecf9c434943d60ad881efae33d56b7b38d58b695a5ca98e26d4a318b9a1f8"
+    },
+    {
+      "path": "proofs/GrhCorolEffectiveChebotarevCore.lean",
+      "bytes": 16957,
+      "sha256": "1f609a06fbeb5daff0413b15ef9696d507ad198b89eff0a8106c6a58b6a50cd2"
+    },
+    {
+      "path": "proofs/GrhCorolMasterSynthesisCore.lean",
+      "bytes": 11813,
+      "sha256": "341a43f020a9bc967bcecd043b436d2c88a5efca8bc30cbc6edfad904e4bfd7b"
+    },
+    {
+      "path": "proofs/GrhCorolPntLinnikPrimalityCore.lean",
+      "bytes": 24949,
+      "sha256": "e2043d44b93bbd1d9c78b503f0d46d62811db7f33e6d2bf17b6f29dd579af5c4"
+    },
+    {
+      "path": "proofs/lean-toolchain",
+      "bytes": 25,
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    {
+      "path": "smt2/grh_corol_artin_primitive_root_z3.smt2",
+      "bytes": 5079,
+      "sha256": "b85d1ea217417972480afddfa80dd63dc5042be0c8095349ee756df262d38311"
+    },
+    {
+      "path": "smt2/grh_corol_bitvec_arith_bwz.smt2",
+      "bytes": 5603,
+      "sha256": "8addda14b37b21904c29c68b0cfa0d3625a479d6d4a72a609c313a5074599dfe"
+    },
+    {
+      "path": "smt2/grh_corol_class_number_goldbach_z3.smt2",
+      "bytes": 5786,
+      "sha256": "c0aa4faab6de8cde17da0491e22f996fbf8a1e94936d9125c48a85a22c11c44c"
+    },
+    {
+      "path": "smt2/grh_corol_effective_chebotarev_z3.smt2",
+      "bytes": 5437,
+      "sha256": "823c10415261bef8f792317cbfc3ebe47c1020c5eca11b9524058893bd659ebc"
+    },
+    {
+      "path": "smt2/grh_corol_pnt_linnik_primality_z3.smt2",
+      "bytes": 5163,
+      "sha256": "33f99dbbb5aa13601107bbf834600edcc8c0c30daab71bb90e4fb08b8f4605f6"
+    },
+    {
+      "path": "verify_all.sh",
+      "bytes": 5681,
+      "sha256": "d3a719a4fed735171c81fc711c27ba1ea4f933e4332fb85a0b84bc6c3bca59be"
+    }
+  ]
+}

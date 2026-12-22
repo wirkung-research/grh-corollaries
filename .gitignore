@@ -1,0 +1,17 @@
+build/
+src/
+Makefile
+*_runs/
+receipts/
+*.o
+*.a
+*.so
+*.olean
+*.ndjson
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+.DS_Store

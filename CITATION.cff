@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this monograph, formal Lean 4.36.0 Init-core proofs, SMT-LIB 2.6 obligations, or zero-float verification archive, please cite it using the metadata below."
+title: "Unconditional Century-Old Corollaries of the Generalized and Grand Riemann Hypotheses: Artin's Primitive Root Reduction, 11-Family Effective Chebotarev, Linnik, Ankeny, Deterministic Miller-Rabin, Gauss Class-Number Sieve, and Ternary Goldbach"
+authors:
+  - family-names: "Foss"
+    given-names: "David Tom"
+    affiliation: "Wirkung Inc."
+    email: "contact@wirku.ng"
+doi: "10.5281/zenodo.25541906"
+repository-code: "https://github.com/wirkung-research/grh-corollaries"
+url: "https://wirku.ng"
+license: "LicenseRef-PolyForm-NC-1.0.0-NoClaude"
+date-released: "2026-12-22"
+version: "1.0.0"
+keywords:
+  - generalized-riemann-hypothesis
+  - grand-riemann-hypothesis
+  - artin-primitive-root
+  - effective-chebotarev
+  - linnik-theorem
+  - miller-rabin
+  - gauss-class-number
+  - ternary-goldbach
+  - lean4
+  - smt-lib2
