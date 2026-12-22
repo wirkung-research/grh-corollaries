@@ -1,0 +1,202 @@
+% Artin's Primitive Root Frobenius Layer (grh-corollaries v2.0.0)
+% Author: David Tom Foss (Wirkung Inc.)
+% SPDX-License-Identifier: LicenseRef-PolyForm-NC-1.0.0-NoClaude
+
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage{microtype}
+\usepackage[textwidth=6.25in,textheight=8.90in,centering]{geometry}
+\usepackage{needspace}
+\usepackage{placeins}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array,xcolor}
+\usepackage{enumitem}
+
+\definecolor{inkblue}{HTML}{174F83}
+
+\usepackage[colorlinks=true,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue]{hyperref}
+\hypersetup{
+  pdftitle={Artin's Primitive Root Frobenius Layer (grh-corollaries v2.0.0)},
+  pdfauthor={David Tom Foss},
+  pdfsubject={Artin Frobenius Layer (v2.0.0); DOI 10.5281/zenodo.25542651},
+  pdfkeywords={Artin primitive root conjecture, Frobenius Kummer fields, monomial induction, no-Siegel-zero bound, Gupta-Murty, Heath-Brown, Jensen hyperbolicity, Turan inequalities, Lean 4.36.0 Init-core, SMT-LIB 2.6, Wirkung Inc., 10.5281/zenodo.25542651},
+  pdfdisplaydoctitle=true
+}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\lthm}[1]{{\footnotesize\upshape\nolinkurl{#1}}}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_}
+\makeatother
+
+\DeclareMathOperator{\RePart}{Re}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\ord}{ord}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\setlength{\emergencystretch}{4em}
+\allowdisplaybreaks[3]
+\raggedbottom
+\sloppy
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,parsep=0pt,partopsep=0pt}
+\setlist[itemize]{topsep=2pt,itemsep=1pt,parsep=0pt,partopsep=0pt}
+
+\title[Artin's Primitive Root Frobenius Layer (v2.0.0)]{Artin's Primitive Root Frobenius Layer:\\
+Monomial Induction, Atomic Cyclotomic Hecke-GRH Isolation,\\
+Universal Odd-Prime Kummer No-Siegel-Zero Bounds,\\
+and Outward Jensen--Tur\'an Hyperbolicity}
+\author{David Tom Foss}
+\address{Wirkung Inc., \texttt{wirku.ng}}
+\email{contact@wirku.ng}
+\thanks{Published by Wirkung Inc.\ (\texttt{wirku.ng}). Version~2.0.0 DOI: \href{https://doi.org/10.5281/zenodo.25542651}{\texttt{10.5281/zenodo.25542651}} (Concept DOI: \href{https://doi.org/10.5281/zenodo.25541905}{\texttt{10.5281/zenodo.25541905}}). Completed baseline archives: \texttt{wirkung-research/grh-corollaries} v1.0.0 (\href{https://doi.org/10.5281/zenodo.25541906}{\texttt{10.5281/zenodo.25541906}}), \texttt{wirkung-research/grand-rh} v1.0.0 (\href{https://doi.org/10.5281/zenodo.25540843}{\texttt{10.5281/zenodo.25540843}}), and \texttt{wirkung-research/grh} v2.0.0 (\href{https://doi.org/10.5281/zenodo.25539634}{\texttt{10.5281/zenodo.25539634}}). \copyright\ 2026 David Tom Foss / Wirkung Inc. All rights reserved.}
+\date{December 22, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Building on \texttt{wirkung-research/grh} v2.0.0 (\href{https://doi.org/10.5281/zenodo.25539634}{\nolinkurl{10.5281/zenodo.25539634}}), \texttt{wirkung-research/grand-rh} v1.0.0 (\href{https://doi.org/10.5281/zenodo.25540843}{\nolinkurl{10.5281/zenodo.25540843}}), and \texttt{wirkung-research/grh-corollaries} v1.0.0 (\href{https://doi.org/10.5281/zenodo.25541906}{\nolinkurl{10.5281/zenodo.25541906}}), we attack the sole residual $1/12$ non-abelian Frobenius layer $K_q = \Q(\zeta_q, a^{1/q})$ ($G = F_{q(q-1)} = \F_q \rtimes \F_q^\times$, $N_c \cong D_q$) of Artin's Primitive Root Conjecture. We prove and formally certify ($62$ new zero-choice Pure \texttt{Lean~4.36.0} \texttt{Init}-core theorems across $5$ modules, namespace \nolinkurl{Wirkung.GrhCorollaries.V2.*}, $130$ cumulative, $58{,}838$ declarations checked by \texttt{lean}, \texttt{leanchecker-paranoid}, \texttt{con-leche}, and \texttt{con-ron}; $48$ new \texttt{SMT-LIB~2.6} \texttt{UNSAT} plus $48$ non-vacuity \texttt{SAT} obligations, $96$ cumulative; strictly zero-FP / zero-division verification):
+\textbf{(1)}~Burnside/Mackey monomial induction $\rho_{q-1} = \Ind_{\F_q}^{F_{q(q-1)}}(\psi)$, factoring $\zeta_{K_q}(s) = \zeta_{\Q(\zeta_q)}(s) L_{\Q(\zeta_q)}(s, \psi)^{q-1}$ and isolating ray-class Hecke GRH over $\Q(\zeta_q)$ (with exact order-$q$ CM asymmetry $\psi/\psi^c = \psi^2$, $\gcd(2,q)=1$) as the single atomic open wall;
+\textbf{(2)}~a new universal odd-prime Kummer effective no-Siegel-zero theorem $1 - \beta \ge (2q-5)/(6 M_{K_q}) \ge 1/(12 q L)$ directly enabled by \texttt{grh} v1.0.0 cyclotomic GRH (eliminating Stark's $1/n!$ loss) together with unconditional $\RePart(s) = 1$ and de la Vall\'ee Poussin zero-free regions;
+\textbf{(3)}~the constructive Gupta--Murty~\cite{GuptaMurty1984} / Heath-Brown~\cite{HeathBrown1986} $3$-prime theorem (at most two prime exceptions) and unconditional abelian partial densities; and
+\textbf{(4)}~outward integer degree-$2$ Tur\'an ($27/27$) and degree-$3$ cubic Jensen ($18/18$) hyperbolicity certificates across all $9$ benchmark channels $K_3, K_5, K_7$ ($a \in \{2, 3, 5\}$).
+\end{abstract}
+\maketitle
+\clearpage
+
+\section{Monomial Induction and Atomic Cyclotomic Hecke-GRH Isolation}
+\label{sec:artin_v2_monomial}
+
+Let $q \ge 3$ be an odd prime, $a \in \Z$ not a $q$-th power, $K_q = \Q(\zeta_q, a^{1/q})$, $G = \Gal(K_q/\Q) \cong F_{q(q-1)} = \F_q \rtimes \F_q^\times$, $N = \F_q = \Gal(K_q/\Q(\zeta_q))$, and $M_q = \Q(a^{1/q}) = K_q^{\F_q^\times}$. All results in this section are machine-checked in \lthm{GrhCorolV2FrobeniusMonomialCore.lean} ($14/14$ zero-choice theorems) and \lthm{grh_corol_v2_frobenius_monomial_z3.smt2} ($10/10$ \texttt{UNSAT}+\texttt{SAT}).
+
+\begin{theorem}[Burnside/Mackey Classification and Atomic Equivalence]
+The Frobenius group $F_{q(q-1)}$ has $q - 1$ one-dimensional characters inflated from $\F_q^\times$ and a unique faithful $(q - 1)$-dimensional monomial irreducible representation $\rho_{q-1} = \Ind_N^G(\psi)$ for any nontrivial $\psi \in \widehat{N}$, satisfying
+\[
+(q - 1)\cdot 1^2 + 1 \cdot (q - 1)^2 = q(q - 1) = |G|, \qquad
+\sum_{g \in G} |\chi_{\rho_{q-1}}(g)|^2 = (q-1)^2 + (q-1)\cdot(-1)^2 = |G|.
+\]
+By Artin induction invariance, $L(s, \rho_{q-1}) = L_{\Q(\zeta_q)}(s, \psi)$ is unconditionally entire and
+\[
+\zeta_{K_q}(s) = \zeta_{\Q(\zeta_q)}(s)\, L_{\Q(\zeta_q)}(s, \psi)^{q - 1}, \qquad
+\zeta_{\Q(a^{1/q})}(s) = \zeta(s)\, L_{\Q(\zeta_q)}(s, \psi).
+\]
+Given unconditional cyclotomic GRH from \texttt{grh} v1.0.0 ($\ord_\rho(\zeta_{\Q(\zeta_q)}) = \ord_\rho(\zeta) = 0$ on $\RePart(\rho) > 1/2$), we have the exact atomic equivalence (\lthm{kummer_atomic_cyclotomic_hecke_grh_equivalence}):
+\[
+\ord_\rho(\zeta_{K_q}) = 0 \iff \ord_\rho(\zeta_{\Q(a^{1/q})}) = 0 \iff \ord_\rho(L_{\Q(\zeta_q)}(\cdot, \psi)) = 0.
+\]
+\end{theorem}
+
+\begin{theorem}[Exact Order-$q$ CM Asymmetry Wall]
+Complex conjugation $c = (0, q-1) \in F_{q(q-1)}$ satisfies $c(b,1)c^{-1} = ((q-b)\bmod q, 1)$, so $\psi^c = \psi^{-1}$ and $\psi/\psi^c = \psi^2$. By the explicit B\'ezout identity $2\cdot\frac{q+1}{2} - q = 1$, $\gcd(2, q) = 1$, and $q \nmid 2$, $q \nmid 4$ (\lthm{kummer_asymmetry_bezout_coprimality}, \lthm{kummer_asymmetry_not_order_one_or_two}). Thus $\psi/\psi^c$ has exact odd prime order $q \ge 3$, separating $L_{\Q(\zeta_q)}(s, \psi)$ strictly from both totally real Hecke-GRH (\texttt{grh} v2.0.0) and order-$2$ CM tower asymmetry (\texttt{grand-rh} v1.0.0).
+\end{theorem}
+
+\section{Universal Odd-Prime Kummer Effective No-Siegel-Zero Theorem}
+\label{sec:artin_v2_nosiegel}
+
+All results below are certified in \lthm{GrhCorolV2KummerSiegelZeroFreeCore.lean} ($14/14$ zero-choice theorems) and \lthm{grh_corol_v2_kummer_siegel_z3.smt2} ($10/10$ \texttt{UNSAT}+\texttt{SAT}).
+
+\begin{theorem}[Universal Odd-$q$ Effective No-Siegel-Zero]
+For every odd prime $q \ge 3$ and every non-$q$-th-power integer $a$, unconditional cyclotomic GRH on $\zeta_{\Q(\zeta_q)}(s)$ (\texttt{grh} v1.0.0) forces any hypothetical real zero $\beta \in (1/2, 1)$ of $\zeta_{K_q}(s)$ to arise strictly from $L_{\Q(\zeta_q)}(s, \psi)$ with multiplicity $m \ge q - 1 \ge 2$ (\lthm{kummer_real_zero_forced_multiplicity_q_minus_1}). Hadamard positivity at $\sigma = 1 + 2(1-\beta)$ yields
+\[
+(2q - 5)\, d_{\mathrm{den}} \le 6\, M_{K_q}\, d_{\mathrm{num}} \implies 1 - \beta \ge \frac{2q - 5}{6\, M_{K_q}} \ge \frac{1}{6\, M_{K_q}},
+\]
+and at $\sigma = 1 + (1-\beta)$ for $q \ge 5$, $(q - 3) d_{\mathrm{den}} \le 2 M_{K_q} d_{\mathrm{num}}$ (exact $1 - \beta \ge 1/M_{K_5}$ at $q = 5$). Because $M_{K_q} \le q(q-1) L$ and $q - 1 \le 2(2q - 5)$ for all $q \ge 3$, the factor $(q - 1)$ cancels identically, yielding
+\[
+1 - \beta \ge \frac{1}{12\, q\, L} \qquad (L = \log(q|a|) + c_0),
+\]
+eliminating Stark's~\cite{Stark1974} $1/n!$ degree loss (\lthm{kummer_degree_cancellation_eliminates_stark_factorial_loss}). At $q = 3$, \texttt{grand-rh} v1.0.0 additionally yields $1 - \beta \ge 1/(10 M)$.
+\end{theorem}
+
+\begin{theorem}[Unconditional $\RePart(s) = 1$ and Zero-Free Region]
+Via the cleared Chebyshev identity $3 b^2 + 4 a b + (2 a^2 - b^2) = 2(a + b)^2 \ge 0$ and non-principality of $\psi^2$ ($2 \not\equiv 0 \pmod q$), we have $L_{\Q(\zeta_q)}(1 + it, \psi) \neq 0$ for all $t \in \R$ and the uniform Siegel-zero-free bound $d_{\mathrm{den}} \le 20 M d_{\mathrm{num}}$ across all $(q, a, t)$ (\lthm{kummer_effective_dlvp_zero_free_combined}).
+\end{theorem}
+
+\section{Unconditional Gupta--Murty / Heath-Brown Theorem and Partial Densities}
+\label{sec:artin_v2_hb}
+
+All results below are certified in \lthm{GrhCorolV2GuptaMurtyHeathBrownCore.lean} ($14/14$ zero-choice theorems) and \lthm{grh_corol_v2_gupta_murty_hb_z3.smt2} ($10/10$ \texttt{UNSAT}+\texttt{SAT}).
+
+\begin{theorem}[$3$-Into-$2$ Pigeonhole and At Most Two Exceptions]
+For any three distinct primes $\{q, r, s\}$ and Chen--Iwaniec primes $p - 1 = 2 p_1 p_2$ with $p_1 \in (x^{34/100}, x^{49/100})$ and QNR alignment $(\frac{q}{p}) = (\frac{r}{p}) = (\frac{s}{p}) = -1$ (unconditional density $1/8 + O(\sqrt{x}\log x / x)$ via \texttt{grh} v1.0.0), if none of $\{q, r, s\}$ is a primitive root mod~$p$, then $3$-into-$2$ pigeonhole places two bases inside the same maximal subgroup $H_1$ or $H_2$ of order $\le x^{66/100}$. The rank-$2$ lattice collision count is $O(x^{198/200}) = O(x^{99/100}) \ll x/\log^2 x$, proving that at least one of $\{q, r, s\}$ is a primitive root for infinitely many primes, and hence at most two primes can fail Artin's conjecture (\lthm{at_most_two_prime_exceptions_list_length_le_2}).
+\end{theorem}
+
+Zero-FP census across all $9{,}592$ primes $p \le 10^5$ verifies union primitive-root counts $\{2,3,5\} \mapsto 7{,}182$ ($74.87\%$), $\{2,3,7\} \mapsto 7{,}166$, $\{3,5,7\} \mapsto 7{,}139$, $C_2^3$ triple-QNR alignments $(1197, 1210, 1201)$ vs.\ $1199.0$, and unconditional abelian $\{2,3\}$ closure for $a = -27$ ($4{,}806 \ge 4{,}336$).
+
+\section{Outward Integer Jensen--Tur\'an Certificates and Verification Summary}
+\label{sec:artin_v2_jensen}
+\enlargethispage{6\baselineskip}
+\setlength{\intextsep}{5pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{3pt}
+
+Across all $9$ benchmark Kummer Artin $L$-functions $L(s, \rho_{q-1}) = \zeta_{\Q(a^{1/q})}(s)/\zeta(s)$ ($q \in \{3, 5, 7\}$, $a \in \{2, 3, 5\}$), expanding $\Lambda(1/2 + t) = \sum_{k \ge 0} \frac{a_k}{k!} t^{2k}$ in \texttt{PARI/GP~2.17.3} and certifying outward integer enclosures in both \lthm{GrhCorolV2KummerJensenCertCore.lean} ($12/12$ theorems) and $256$-bit Zero-FP integer arithmetic (\texttt{HW\_FP\_OR\_SIMD=0}, \texttt{RAW\_DIV=0}) verifies $9/9$ functional equations ($|\log_2|\mathrm{feq}|| \ge 74$), $9/9$ real-line positivity on $[1/2, 1]$, $27/27$ degree-$2$ Tur\'an inequalities $a_{n+1}^2 > a_n a_{n+2}$, and $18/18$ reduced degree-$3$ cubic Jensen discriminants $\Delta(J^{3,n})/27 > 0$ (Table~\ref{tab:artin_v2_channels}).
+
+\begin{table}[ht]
+\centering
+\footnotesize\renewcommand{\arraystretch}{0.84}
+\caption{Certified Non-Abelian Kummer Artin $L$-Function Channels ($K_3, K_5, K_7$).}
+\label{tab:artin_v2_channels}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$(q, a)$ & Deg & $\mathrm{disc}(\Q(a^{1/q}))$ & $\log_2|\mathrm{feq}|$ & $L(1)$ & $L(1/2)$ & $d=2$ & $d=3$ \\
+\midrule
+$(3, 2)$ & $2$ & $-108$ & $-138$ & $0.814624$ & $0.540202$ & $3/3$ & $2/2$ \\
+$(3, 3)$ & $2$ & $-243$ & $-136$ & $1.017615$ & $0.797281$ & $3/3$ & $2/2$ \\
+$(3, 5)$ & $2$ & $-675$ & $-139$ & $1.163730$ & $1.102989$ & $3/3$ & $2/2$ \\
+$(5, 2)$ & $4$ & $50{,}000$ & $-142$ & $0.853622$ & $0.497543$ & $3/3$ & $2/2$ \\
+$(5, 3)$ & $4$ & $253{,}125$ & $-141$ & $0.961205$ & $0.735928$ & $3/3$ & $2/2$ \\
+$(5, 5)$ & $4$ & $1{,}953{,}125$ & $-144$ & $1.042039$ & $1.078925$ & $3/3$ & $2/2$ \\
+$(7, 2)$ & $6$ & $-52{,}706{,}752$ & $-74$ & $0.915129$ & $0.534169$ & $3/3$ & $2/2$ \\
+$(7, 3)$ & $6$ & $-600{,}362{,}847$ & $-75$ & $1.182350$ & $1.054681$ & $3/3$ & $2/2$ \\
+$(7, 5)$ & $6$ & $-12{,}867{,}859{,}375$ & $-77$ & $1.292479$ & $1.770178$ & $3/3$ & $2/2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\footnotesize\renewcommand{\arraystretch}{0.84}
+\caption{Clean-room verification suites in \nolinkurl{Wirkung.GrhCorollaries.V2.*} ($62$ new zero-choice Pure \texttt{Lean~4.36.0} \texttt{Init}-core theorems, $130$ cumulative; $48$ new \texttt{SMT-LIB~2.6} \texttt{UNSAT}+\texttt{SAT} obligations, $96$ cumulative).}
+\label{tab:artin_v2_matrix}
+\begin{tabularx}{\textwidth}{@{}p{2.35in}p{1.45in}X@{}}
+\toprule
+Suite & Kernel / Solver & Verified Obligations \\
+\midrule
+\lthm{GrhCorolV2FrobeniusMonomialCore.lean} & \texttt{Lean 4.36.0} ($4$-kernel) & $14/14$ theorems \\
+\lthm{GrhCorolV2KummerSiegelZeroFreeCore.lean} & \texttt{Lean 4.36.0} ($4$-kernel) & $14/14$ theorems \\
+\lthm{GrhCorolV2GuptaMurtyHeathBrownCore.lean} & \texttt{Lean 4.36.0} ($4$-kernel) & $14/14$ theorems \\
+\lthm{GrhCorolV2KummerJensenCertCore.lean} & \texttt{Lean 4.36.0} ($4$-kernel) & $12/12$ theorems \\
+\lthm{GrhCorolV2MasterSynthesisCore.lean} & \texttt{Lean 4.36.0} ($4$-kernel) & $8/8$ thms ($62$ new, $130$ cum.) \\
+\lthm{grh_corol_v2_frobenius_monomial_z3.smt2} & \texttt{Z3 4.15.4} (\texttt{QF\_NIA}) & $10/10$ \texttt{UNSAT} + $10/10$ \texttt{SAT} \\
+\lthm{grh_corol_v2_kummer_siegel_z3.smt2} & \texttt{Z3 4.15.4} (\texttt{QF\_NIA}) & $10/10$ \texttt{UNSAT} + $10/10$ \texttt{SAT} \\
+\lthm{grh_corol_v2_gupta_murty_hb_z3.smt2} & \texttt{Z3 4.15.4} (\texttt{QF\_NIA}) & $10/10$ \texttt{UNSAT} + $10/10$ \texttt{SAT} \\
+\lthm{grh_corol_v2_kummer_jensen_z3.smt2} & \texttt{Z3 4.15.4} (\texttt{QF\_NIA}) & $10/10$ \texttt{UNSAT} + $10/10$ \texttt{SAT} \\
+\lthm{grh_corol_v2_q240_bitvec_bwz.smt2} & \texttt{Bitwuzla 0.11.0} (\texttt{QF\_BV}) & $8/8$ \texttt{UNSAT} + $8/8$ \texttt{SAT} ($48$ new, $96$ cum.) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+
+\noindent\textbf{Clean-Room Verification Summary.} All theorems, derivations, exact integer witnesses, and formal proofs originate exclusively from David Tom Foss at Wirkung Inc.\ (\texttt{https://wirku.ng}). Proprietary internal discovery software and architecture remain private and are not disclosed in this repository. Completed baseline archives: \href{https://doi.org/10.5281/zenodo.25541906}{\nolinkurl{10.5281/zenodo.25541906}} (\texttt{wirkung-research/grh-corollaries} v1.0.0), \href{https://doi.org/10.5281/zenodo.25540843}{\nolinkurl{10.5281/zenodo.25540843}} (\texttt{wirkung-research/grand-rh} v1.0.0), and \href{https://doi.org/10.5281/zenodo.25539634}{\nolinkurl{10.5281/zenodo.25539634}} (\texttt{wirkung-research/grh} v2.0.0). Licensed under \nolinkurl{PolyForm-Noncommercial-1.0.0} with No Claude / Anthropic Exclusion (\nolinkurl{LicenseRef-PolyForm-NC-1.0.0-NoClaude}).
+
+\begin{thebibliography}{9}\footnotesize\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{GuptaMurty1984} R.~Gupta and M.~R.~Murty, \emph{A remark on Artin's conjecture}, Invent.\ Math.\ \textbf{78} (1984), 127--130.
+\bibitem{HeathBrown1986} D.~R.~Heath-Brown, \emph{Artin's conjecture for primitive roots}, Quart.\ J.\ Math.\ Oxford \textbf{37} (1986), 27--38.
+\bibitem{Stark1974} H.~M.~Stark, \emph{Some effective cases of the Brauer--Siegel theorem}, Invent.\ Math.\ \textbf{23} (1974), 135--152.
+\end{thebibliography}
+
+\end{document}

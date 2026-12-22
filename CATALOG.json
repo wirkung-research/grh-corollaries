@@ -1,10 +1,10 @@
 {
   "repository": "wirkung-research/grh-corollaries",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "license": "LicenseRef-PolyForm-NC-1.0.0-NoClaude",
   "engine_files": 0,
-  "file_count": 21,
-  "merkle_root": "3fa0304a30c8ce3556cde20317c4c3c76b3f1e70467c29c6f7b7d44ad8c020f4",
+  "file_count": 34,
+  "merkle_root": "bc607c1652a1b81845e1e09367aed7decc14115f0f43a6e8139c43abfa3a381b",
   "files": [
     {
       "path": ".gitignore",
@@ -13,13 +13,13 @@
     },
     {
       "path": ".zenodo.json",
-      "bytes": 3634,
-      "sha256": "5d35014b7de0c16065a772c6b19d3dc092e64ca2a72514aaec85d074baa09017"
+      "bytes": 2634,
+      "sha256": "9ba2fed6f817a6283cdd4a334ab7f93d861db802ad0e7d4bf22053caf242ce5d"
     },
     {
       "path": "CITATION.cff",
-      "bytes": 1020,
-      "sha256": "a2eba709cee46002a2fbfa2bf0acb734dc21dbba720140819169d3fb719b0871"
+      "bytes": 1012,
+      "sha256": "f9edaad550c94d89bdb9bf2df9f0de33aa9d04a96bfdd42caea8a0f40e0c1418"
     },
     {
       "path": "LICENSE",
@@ -28,18 +28,33 @@
     },
     {
       "path": "README.md",
-      "bytes": 7103,
-      "sha256": "a892d2fc1076382b7b5fc2d246880d1fe758d5dc37c1093c72aa91db91971660"
+      "bytes": 6862,
+      "sha256": "321f99952948496a37198c19e29b74b7e86a8a6c224e2a7b9570212aa1b9fd50"
     },
     {
       "path": "certs/verification_receipt.json",
-      "bytes": 1983,
-      "sha256": "a0877532b653cc1c39421fa088f675d2404432024fc86374b25325c019e383ce"
+      "bytes": 1687,
+      "sha256": "0db53988165aa77104d1dbe69388cc9ecc1ecbe8d98547dc1b8ae5e1b22af2dd"
+    },
+    {
+      "path": "paper/WIRKUNG_ARTIN_FROBENIUS_V2_2026.md",
+      "bytes": 14587,
+      "sha256": "061f7b870d7bf5fdb8ee56dfc28077fee4ee9f99fdef19fc86710a86a1a5bbcf"
     },
     {
       "path": "paper/WIRKUNG_GRH_COROLLARIES_2026.md",
       "bytes": 25635,
       "sha256": "ed48a330cf1b43537928766f1ae925b96247283b22256017e87240d2e3082cd4"
+    },
+    {
+      "path": "paper/Wirkung_Artin_Frobenius_V2_2026.pdf",
+      "bytes": 449741,
+      "sha256": "2a229c5bacdfef410f2f3d4617c935c8ecbd6c5aaabd9c1819fb73a03a510517"
+    },
+    {
+      "path": "paper/Wirkung_Artin_Frobenius_V2_2026.tex",
+      "bytes": 16351,
+      "sha256": "2850333617364413a9506d0f3c3a6d8041b16c21c757c32aae6fd7ff9cbe1987"
     },
     {
       "path": "paper/Wirkung_GRH_Corollaries_2026.pdf",
@@ -77,6 +92,31 @@
       "sha256": "e2043d44b93bbd1d9c78b503f0d46d62811db7f33e6d2bf17b6f29dd579af5c4"
     },
     {
+      "path": "proofs/GrhCorolV2FrobeniusMonomialCore.lean",
+      "bytes": 12523,
+      "sha256": "faccd35e21b8f4cc588b54971171e819a21d9f4def3871e01122fbd81272327f"
+    },
+    {
+      "path": "proofs/GrhCorolV2GuptaMurtyHeathBrownCore.lean",
+      "bytes": 11884,
+      "sha256": "791af0be558a57b70648a0d567fbe4699a321b41f6876bfb41f7db4cc507c920"
+    },
+    {
+      "path": "proofs/GrhCorolV2KummerJensenCertCore.lean",
+      "bytes": 14828,
+      "sha256": "b89f1791a7714d6d4323486bfad9f389c13f7c21e034050474639ecdce6bec41"
+    },
+    {
+      "path": "proofs/GrhCorolV2KummerSiegelZeroFreeCore.lean",
+      "bytes": 14109,
+      "sha256": "0c88b3c69d91d2257a03917049bf6e88aff203f0b0544633674dce956c8989fb"
+    },
+    {
+      "path": "proofs/GrhCorolV2MasterSynthesisCore.lean",
+      "bytes": 8612,
+      "sha256": "112a6a6972898604c76ebfd47453228615e1e5716bea1c2520867d0e5941287c"
+    },
+    {
       "path": "proofs/lean-toolchain",
       "bytes": 25,
       "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
@@ -105,6 +145,31 @@
       "path": "smt2/grh_corol_pnt_linnik_primality_z3.smt2",
       "bytes": 5163,
       "sha256": "33f99dbbb5aa13601107bbf834600edcc8c0c30daab71bb90e4fb08b8f4605f6"
+    },
+    {
+      "path": "smt2/grh_corol_v2_frobenius_monomial_z3.smt2",
+      "bytes": 4177,
+      "sha256": "9e3d5e159c04eb0b847db7feb05909e276f72609f975180d00b972a12830f109"
+    },
+    {
+      "path": "smt2/grh_corol_v2_gupta_murty_hb_z3.smt2",
+      "bytes": 4466,
+      "sha256": "4fc35085633477541d69c76d8276ac3130f5fdbd46397fffbcab0977f7444940"
+    },
+    {
+      "path": "smt2/grh_corol_v2_kummer_jensen_z3.smt2",
+      "bytes": 5433,
+      "sha256": "b624c4fb769b48f5a33f64d03d1e1b1ab745d40fedc7dcfba7853feab5e94585"
+    },
+    {
+      "path": "smt2/grh_corol_v2_kummer_siegel_z3.smt2",
+      "bytes": 4819,
+      "sha256": "39ba06f006a3be6fbf6b92ee0678953f6673f75af69d71a7bad812ba3eb49ee9"
+    },
+    {
+      "path": "smt2/grh_corol_v2_q240_bitvec_bwz.smt2",
+      "bytes": 6172,
+      "sha256": "ba51cb72eaafec13d8b3c98592ffadba3bd18f46e0bc639f4ed8124cb0f6f2ec"
     },
     {
       "path": "verify_all.sh",
